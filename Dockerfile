@@ -4,8 +4,13 @@ WORKDIR /build
 
 # Les dépendances sont résolues avant la copie des sources : tant que le pom ne
 # change pas, cette couche est réutilisée et le build est nettement plus rapide.
+#
+# `dependency:resolve` et non `dependency:go-offline` : go-offline tente aussi
+# de récupérer les dépendances OPTIONNELLES de l'arbre, dont certaines déclarées
+# par Saxon n'existent plus en dépôt central (axiom 1.2.15). Elles ne servent
+# ni à la compilation ni au runtime, mais elles font échouer l'étape.
 COPY pom.xml .
-RUN mvn -B -q dependency:go-offline
+RUN mvn -B -q dependency:resolve
 
 COPY src ./src
 RUN mvn -B -q clean package -DskipTests

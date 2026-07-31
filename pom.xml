@@ -45,11 +45,10 @@
       <artifactId>spring-boot-starter-actuator</artifactId>
     </dependency>
 
-    <!-- Lecture XML en streaming pour le reader Spring Batch -->
-    <dependency>
-      <groupId>org.springframework</groupId>
-      <artifactId>spring-oxm</artifactId>
-    </dependency>
+    <!-- Désérialisation de la forme pivot. La lecture du corpus source, elle,
+         passe par StAX directement (voir XmlFragmentItemReader) : pas besoin de
+         spring-oxm, qui traîne par ailleurs des dépendances optionnelles
+         introuvables en dépôt central et casse `dependency:go-offline`. -->
     <dependency>
       <groupId>com.fasterxml.jackson.dataformat</groupId>
       <artifactId>jackson-dataformat-xml</artifactId>
