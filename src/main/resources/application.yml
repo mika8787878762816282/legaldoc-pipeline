@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: legaldoc-pipeline
+
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/legaldoc}
+    username: ${DATABASE_USER:legaldoc}
+    password: ${DATABASE_PASSWORD:legaldoc}
+
+  jpa:
+    open-in-view: false          # une vue ouverte sur la session cache les N+1
+    hibernate:
+      ddl-auto: validate         # le schéma est la responsabilité de Flyway
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 25         # aligné sur la taille de chunk du job
+        order_inserts: true
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+  batch:
+    jdbc:
+      initialize-schema: always  # crée les tables BATCH_* au premier démarrage
+    job:
+      enabled: false             # aucun job au démarrage, déclenchement explicite
+
+legaldoc:
+  # rules : enrichissement déterministe local, sans dépendance externe
+  # llm    : délègue le résumé et le thème à un modèle de langage
+  enricher: ${LEGALDOC_ENRICHER:rules}
+  corpus: ${LEGALDOC_CORPUS:classpath:data/sample-corpus.xml}
+
+springdoc:
+  swagger-ui:
+    path: /swagger
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+server:
+  port: ${PORT:8080}
+
+logging:
+  level:
+    fr.sibony.legaldoc: INFO
+    org.springframework.batch: INFO

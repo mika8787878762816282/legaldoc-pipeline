@@ -1,0 +1,32 @@
+# Profil de test : base en mémoire, aucune dépendance externe.
+# La chaîne complète (lecture XML, XSLT, enrichissement, écriture) tourne donc
+# en intégration continue sans conteneur ni service tiers.
+spring:
+  datasource:
+    url: jdbc:h2:mem:legaldoc;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop      # le schéma de test vient d'Hibernate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+  flyway:
+    enabled: false               # les migrations sont écrites pour PostgreSQL
+
+  batch:
+    jdbc:
+      initialize-schema: always
+    job:
+      enabled: false
+
+legaldoc:
+  enricher: rules
+
+logging:
+  level:
+    org.springframework.batch: WARN

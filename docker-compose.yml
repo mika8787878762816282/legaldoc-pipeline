@@ -1,0 +1,36 @@
+services:
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: legaldoc
+      POSTGRES_USER: legaldoc
+      POSTGRES_PASSWORD: legaldoc
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U legaldoc -d legaldoc"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/legaldoc
+      DATABASE_USER: legaldoc
+      DATABASE_PASSWORD: legaldoc
+      LEGALDOC_ENRICHER: rules
+    ports:
+      - "8080:8080"
+    depends_on:
+      # L'application démarre après que Postgres réponde vraiment, pas dès que
+      # le conteneur existe. Sans cette condition, Flyway échoue au premier
+      # lancement une fois sur deux.
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

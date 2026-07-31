@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Corpus de démonstration au format source.
+
+  Contenu fictif, rédigé pour l'exercice. Il couvre volontairement les cas
+  limites que la chaîne doit absorber : libellés de juridiction non normalisés,
+  date absente, date illisible, doublon, intitulé manquant.
+-->
+<corpus>
+
+  <decision>
+    <entete>
+      <formation>Conseil d'Etat</formation>
+      <numero>456789</numero>
+      <dateDecision>2024-03-12</dateDecision>
+    </entete>
+    <intitule>Recours pour excès de pouvoir contre un arrêté préfectoral</intitule>
+    <contenu>
+      <paragraphe>Vu la requête enregistrée le 4 janvier 2023, par laquelle la société requérante demande l'annulation de l'arrêté du préfet portant refus d'autorisation.</paragraphe>
+      <paragraphe>Considérant qu'aux termes de l'article L. 121-1 du code des relations entre le public et l'administration, toute décision individuelle défavorable doit être motivée.</paragraphe>
+      <paragraphe>Considérant que l'administration n'établit pas avoir respecté cette obligation ; que le moyen tiré du défaut de motivation doit être accueilli.</paragraphe>
+    </contenu>
+  </decision>
+
+  <decision>
+    <entete>
+      <formation>Cour de cassation</formation>
+      <numero>21-15.402</numero>
+      <dateDecision>2023-11-08</dateDecision>
+    </entete>
+    <intitule>Licenciement sans cause réelle et sérieuse, charge de la preuve</intitule>
+    <contenu>
+      <paragraphe>Le salarié soutient que son licenciement repose sur des griefs non établis et sollicite des dommages et intérêts.</paragraphe>
+      <paragraphe>Vu l'article L. 1235-1 du code du travail, il appartient à l'employeur de rapporter la preuve du caractère réel et sérieux du motif invoqué.</paragraphe>
+      <paragraphe>La cour d'appel, qui a relevé que l'employeur ne produisait aucune pièce au soutien des griefs, a exactement déduit que le licenciement était dépourvu de cause réelle et sérieuse.</paragraphe>
+    </contenu>
+  </decision>
+
+  <decision>
+    <entete>
+      <formation>conseil d etat</formation>
+      <numero>478112</numero>
+      <dateDecision>2025-02-19</dateDecision>
+    </entete>
+    <intitule>Redressement fiscal et procédure contradictoire</intitule>
+    <contenu>
+      <paragraphe>La société conteste le redressement notifié au titre de l'impôt sur les sociétés et de la TVA pour les exercices clos en 2020 et 2021.</paragraphe>
+      <paragraphe>Aux termes de l'article L. 57 du livre des procédures fiscales, la proposition de rectification doit être motivée de manière à permettre au contribuable de formuler ses observations.</paragraphe>
+      <paragraphe>L'administration s'étant bornée à viser l'article L. 13 du code général des impôts sans exposer les éléments de fait retenus, la procédure d'imposition est irrégulière.</paragraphe>
+    </contenu>
+  </decision>
+
+  <decision>
+    <entete>
+      <formation>Cour d'appel</formation>
+      <numero>22/04871</numero>
+      <dateDecision>2024-06-27</dateDecision>
+    </entete>
+    <intitule>Cession de parts sociales et garantie de passif</intitule>
+    <contenu>
+      <paragraphe>Le cessionnaire des parts sociales réclame la mise en oeuvre de la garantie de passif stipulée à l'acte de cession.</paragraphe>
+      <paragraphe>Il résulte de l'article 1112-1 du code civil que celui qui connaît une information déterminante pour le consentement de l'autre partie doit l'en informer.</paragraphe>
+      <paragraphe>Le cédant, gérant de la société, ne pouvait ignorer le contentieux prud'homal en cours ; le manquement à l'obligation d'information est caractérisé.</paragraphe>
+    </contenu>
+  </decision>
+
+  <!-- Cas limite : pas d'intitulé, date absente. Doit être ingéré quand même. -->
+  <decision>
+    <entete>
+      <formation>Tribunal administratif</formation>
+      <numero>2301456</numero>
+      <dateDecision></dateDecision>
+    </entete>
+    <intitule></intitule>
+    <contenu>
+      <paragraphe>Le requérant demande l'annulation de la décision implicite de rejet née du silence gardé par l'administration sur sa demande.</paragraphe>
+      <paragraphe>Aux termes de l'article L. 231-1 du code des relations entre le public et l'administration, le silence gardé pendant deux mois vaut acceptation, sauf exception.</paragraphe>
+    </contenu>
+  </decision>
+
+  <!-- Cas limite : date illisible. Le document est conservé, la date est nulle. -->
+  <decision>
+    <entete>
+      <formation>Conseil constitutionnel</formation>
+      <numero>2024-1089 QPC</numero>
+      <dateDecision>19 septembre 2024</dateDecision>
+    </entete>
+    <intitule>Question prioritaire de constitutionnalité, principe d'égalité devant l'impôt</intitule>
+    <contenu>
+      <paragraphe>Les requérants soutiennent que les dispositions contestées méconnaissent le principe d'égalité devant les charges publiques.</paragraphe>
+      <paragraphe>L'article L. 80 A du livre des procédures fiscales institue une garantie contre les changements de doctrine de l'administration fiscale.</paragraphe>
+      <paragraphe>La différence de traitement étant en rapport direct avec l'objet de la loi, le grief doit être écarté.</paragraphe>
+    </contenu>
+  </decision>
+
+  <!-- Doublon exact de la première décision : doit être ignoré par le writer. -->
+  <decision>
+    <entete>
+      <formation>Conseil d'Etat</formation>
+      <numero>456789</numero>
+      <dateDecision>2024-03-12</dateDecision>
+    </entete>
+    <intitule>Recours pour excès de pouvoir contre un arrêté préfectoral</intitule>
+    <contenu>
+      <paragraphe>Vu la requête enregistrée le 4 janvier 2023, par laquelle la société requérante demande l'annulation de l'arrêté du préfet portant refus d'autorisation.</paragraphe>
+      <paragraphe>Considérant qu'aux termes de l'article L. 121-1 du code des relations entre le public et l'administration, toute décision individuelle défavorable doit être motivée.</paragraphe>
+    </contenu>
+  </decision>
+
+</corpus>
